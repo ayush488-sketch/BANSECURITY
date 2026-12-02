@@ -464,4 +464,15 @@ public class AntiCheatListener implements Listener, PluginMessageListener {
                     String out = line
                             .replace("%player%", suspect.getName())
                             .replace("%reason%", reason)
+                                                    .replace("%player%", suspect.getName())
+                            .replace("%reason%", reason)
+                            .replace("%time%", formattedTime)
+                            .replace("%ping%", pingStr);
+                    online.sendMessage(out);
+                }
+            }
+        }
+    }
+}
+
                             
