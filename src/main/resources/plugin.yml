@@ -1,0 +1,95 @@
+name: BanSecurity
+version: 1.0.0
+main: com.ayush.bansecurity.BanSecurity
+api-version: '1.21'
+author: Ayush
+description: Anti-cheat alert and full moderation ban/mute/warn system for BLAZESMP
+
+commands:
+  ban:
+    description: Ban a player permanently or temporarily
+    usage: /ban <player> <reason> [duration]
+    permission: bansecurity.ban
+  unban:
+    description: Unban a player
+    usage: /unban <player> [reason]
+    permission: bansecurity.unban
+  ban-ip:
+    description: Ban an IP address or online/known player IP
+    usage: /ban-ip <player|ip> <reason> [duration]
+    permission: bansecurity.banip
+  unban-ip:
+    description: Unban an IP address or player IP
+    usage: /unban-ip <player|ip> [reason]
+    permission: bansecurity.unbanip
+  mute:
+    description: Mute a player permanently or temporarily
+    usage: /mute <player> <reason> [duration]
+    permission: bansecurity.mute
+  unmute:
+    description: Unmute a player
+    usage: /unmute <player> [reason]
+    permission: bansecurity.unmute
+  mute-ip:
+    description: Mute an IP address or player IP
+    usage: /mute-ip <player|ip> <reason> [duration]
+    permission: bansecurity.muteip
+  unmute-ip:
+    description: Unmute an IP address or player IP
+    usage: /unmute-ip <player|ip> [reason]
+    permission: bansecurity.unmuteip
+  warn:
+    description: Warn a player
+    usage: /warn <player> <reason>
+    permission: bansecurity.warn
+  checkban:
+    description: Check ban, mute, and warning status of a player
+    usage: /checkban <player>
+    permission: bansecurity.checkban
+  bansecurity:
+    description: Reload BanSecurity configuration files
+    usage: /bansecurity reload
+    permission: bansecurity.reload
+
+permissions:
+  bansecurity.admin:
+    description: Full access to all BanSecurity commands and alerts
+    default: op
+    children:
+      bansecurity.ban: true
+      bansecurity.unban: true
+      bansecurity.banip: true
+      bansecurity.unbanip: true
+      bansecurity.mute: true
+      bansecurity.unmute: true
+      bansecurity.muteip: true
+      bansecurity.unmuteip: true
+      bansecurity.warn: true
+      bansecurity.checkban: true
+      bansecurity.reload: true
+      bansecurity.alerts: true
+  bansecurity.ban:
+    default: op
+  bansecurity.unban:
+    default: op
+  bansecurity.banip:
+    default: op
+  bansecurity.unbanip:
+    default: op
+  bansecurity.mute:
+    default: op
+  bansecurity.unmute:
+    default: op
+  bansecurity.muteip:
+    default: op
+  bansecurity.unmuteip:
+    default: op
+  bansecurity.warn:
+    default: op
+  bansecurity.checkban:
+    default: op
+  bansecurity.reload:
+    default: op
+  bansecurity.alerts:
+    default: op
+    
