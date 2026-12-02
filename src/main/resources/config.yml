@@ -1,0 +1,87 @@
+# BanSecurity Configuration
+# Edit values and run /bansecurity reload to apply without restart.
+
+timezone: "Asia/Kolkata"
+date-format: "yyyy-MM-dd HH:mm:ss"
+
+# Anti-Cheat Settings (Alerts only, never auto-bans or auto-mutes)
+anticheat:
+  enabled: true
+  # Minimum seconds between alerts for the same player & check so chat does not spam
+  alert-cooldown-seconds: 10
+  # Add extra reach allowance per 50ms of player ping so high-ping legit players are safe
+  ping-reach-compensation: 0.08
+  # Add extra movement allowance per 50ms of ping
+  ping-move-compensation: 0.06
+
+  checks:
+    client-brand:
+      enabled: true
+      # Suspicious client/mod keywords checked in brand/channel names
+      flagged-keywords:
+        - "wurst"
+        - "meteor"
+        - "doomsday"
+        - "cheatutils"
+        - "cheat utils"
+        - "xray"
+        - "seedcracker"
+        - "freecam"
+        - "tweakeroo"
+        - "axiom"
+        - "litematica"
+        - "baritone"
+        - "aristois"
+        - "impact"
+        - "future"
+        - "rusherhack"
+        - "fabric"
+
+    combat-reach:
+      enabled: true
+      max-reach: 3.65
+      # Violations needed before sending alert to OPs
+      min-violations: 4
+
+    combat-angle:
+      enabled: true
+      # Maximum angle difference (degrees) between player look direction and target
+      max-angle: 72.0
+      min-violations: 5
+
+    rapid-attack:
+      enabled: true
+      # Minimum milliseconds allowed between two consecutive attacks
+      min-attack-interval-ms: 140
+      min-violations: 6
+
+    crystal-macro:
+      enabled: true
+      # Minimum milliseconds between crystal placement and rapid interaction/break
+      min-cycle-ms: 95
+      min-violations: 5
+
+    fast-totem-swap:
+      enabled: true
+      # Minimum milliseconds between offhand/totem swaps
+      min-swap-interval-ms: 110
+      min-violations: 5
+
+    fast-xp:
+      enabled: true
+      # Minimum milliseconds between thrown XP bottles
+      min-xp-interval-ms: 75
+      min-violations: 6
+
+    inv-move:
+      enabled: true
+      # Minimum distance moved while an inventory GUI is open before flagging
+      min-move-distance: 0.45
+      min-violations: 5
+
+    movement-anomaly:
+      enabled: true
+      # Vertical gain without jump/levitation/velocity/elytra
+      max-vertical-gain: 0.65
+      min-violations: 5
+      
