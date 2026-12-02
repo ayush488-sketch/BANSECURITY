@@ -17,7 +17,7 @@ anticheat:
   checks:
     client-brand:
       enabled: true
-      # Suspicious client/mod keywords checked in brand/channel names
+      # Prohibited client/mod keywords checked in brand/channel names
       flagged-keywords:
         - "wurst"
         - "meteor"
@@ -35,7 +35,6 @@ anticheat:
         - "impact"
         - "future"
         - "rusherhack"
-        - "fabric"
 
     combat-reach:
       enabled: true
