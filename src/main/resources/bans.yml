@@ -1,0 +1,21 @@
+# BanScreen Layout & Punishment Storage
+# Edit ban-screen lines and run /bansecurity reload to apply immediately.
+
+ban-screen:
+  - "&6&lBLAZESMP"
+  - ""
+  - "&c&lPLAYERNAME: &f%player%"
+  - "&e&lREASON: &f%reason%"
+  - "&b&lDURATION: &f%duration%"
+  - "&a&lBANNED ON: &f%banned_on%"
+  - "&d&lBANNED BY: &f%banned_by%"
+  - "&a&lTIME LEFT: &f%time_left%"
+  - ""
+  - "&e&lYOU CAN ALWAYS APPEAL ON: &9&nhttps://discord.gg/hHtpdZZ7hB"
+
+bans: {}
+ip-bans: {}
+mutes: {}
+ip-mutes: {}
+warnings: {}
+known-ips: {}
