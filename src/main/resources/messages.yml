@@ -1,0 +1,59 @@
+# BanSecurity Messages (100% English)
+# Edit and run /bansecurity reload to apply changes.
+
+prefix: "&8[&4&lBanSecurity&8] &r"
+no-permission: "&cYou do not have permission to execute this command."
+player-only: "&cOnly players can execute this command."
+reload-success: "&aBanSecurity configuration, messages, and bans reloaded successfully."
+
+# Anti-Cheat Operator Alert (Only sent to OPs and players with bansecurity.alerts)
+anticheat-alert:
+  - "&4&lANTI-CHEAT ALERT"
+  - "&c&l%player% &fhas triggered the Anti-cheat"
+  - "&e&lReason: &f%reason%"
+  - "&b&lTime: &f%time%"
+  - "&a&lPing: &f%ping%ms"
+
+# Global Chat Broadcasts (English only, no Hinglish)
+ban-broadcast:
+  - "&4&lBAN ALERT!"
+  - "&9&lPlayername: &f%player%"
+  - "&e&lReason: &f%reason%"
+  - "&e&lBanned by: &f%staff%"
+  - "&a&lDate: &f%date%"
+  - "&a&lTime left: &f%time_left%"
+
+unban-broadcast:
+  - "&a&lUNBAN ALERT!"
+  - "&9&lPlayername: &f%player%"
+  - "&e&lReason: &f%reason%"
+  - "&e&lUnbanned by: &f%staff%"
+  - "&a&lDate: &f%date%"
+
+mute-broadcast:
+  - "&4&lMUTE ALERT!"
+  - "&9&lPlayername: &f%player%"
+  - "&e&lReason: &f%reason%"
+  - "&e&lMuted by: &f%staff%"
+  - "&a&lDate: &f%date%"
+  - "&a&lTime left: &f%time_left%"
+
+unmute-broadcast:
+  - "&a&lUNMUTE ALERT!"
+  - "&9&lPlayername: &f%player%"
+  - "&e&lReason: &f%reason%"
+  - "&e&lUnmuted by: &f%staff%"
+  - "&a&lDate: &f%date%"
+
+warn-broadcast:
+  - "&6&lWARN ALERT!"
+  - "&9&lPlayername: &f%player%"
+  - "&e&lReason: &f%reason%"
+  - "&e&lWarned by: &f%staff%"
+  - "&a&lDate: &f%date%"
+
+# Player Feedback
+muted-chat-message: "&cYou are currently muted. Reason: &f%reason% &7| &cTime left: &f%time_left%"
+action-success: "&aAction completed successfully."
+target-not-found: "&cCould not find target player or IP."
+invalid-usage: "&cInvalid usage: &f%usage%"
