@@ -34,7 +34,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -45,7 +44,6 @@ public class AntiCheatListener implements Listener, PluginMessageListener {
         long lastCrystalPlaceMs = 0L;
         long lastSwapMs = 0L;
         long lastXpMs = 0L;
-        long lastMovePacketMs = 0L;
         boolean inventoryOpen = false;
         double invMoveDistance = 0.0D;
 
@@ -176,7 +174,7 @@ public class AntiCheatListener implements Listener, PluginMessageListener {
         int ping = Math.max(0, attacker.getPing());
         double pingBlocks = (ping / 50.0D) * plugin.getConfig().getDouble("anticheat.ping-reach-compensation", 0.08D);
 
-        // 1. Reach Check (eye-to-target bounding point distance)
+        // 1. Reach Check
         if (plugin.getConfig().getBoolean("anticheat.checks.combat-reach.enabled", true)) {
             Entity target = event.getEntity();
             Location eye = attacker.getEyeLocation();
@@ -196,7 +194,7 @@ public class AntiCheatListener implements Listener, PluginMessageListener {
             }
         }
 
-        // 2. Angle / Aim Check
+        // 2. Angle Check
         if (plugin.getConfig().getBoolean("anticheat.checks.combat-angle.enabled", true)) {
             Vector dir = attacker.getLocation().getDirection().normalize();
             Vector toTarget = event.getEntity().getLocation().clone()
@@ -234,6 +232,26 @@ public class AntiCheatListener implements Listener, PluginMessageListener {
                 }
             }
             st.lastAttackMs = now;
+        }
+
+        // 4. Criticals / Fall Pattern Check
+        if (plugin.getConfig().getBoolean("anticheat.checks.critical-pattern.enabled", true)) {
+            int minVl = plugin.getConfig().getInt("anticheat.checks.critical-pattern.min-violations", 6);
+            boolean suspiciousCrit = !attacker.isOnGround()
+                    && attacker.getFallDistance() > 0.05F
+                    && attacker.getFallDistance() < 0.08F
+                    && !attacker.isGliding()
+                    && !attacker.isFlying()
+                    && !attacker.isInsideVehicle()
+                    && !attacker.hasPotionEffect(PotionEffectType.LEVITATION);
+            if (suspiciousCrit) {
+                int vl = st.addViolation("crit-pattern");
+                if (vl >= minVl) {
+                    sendOperatorAlert(attacker, "Suspicious Critical Hit Pattern");
+                }
+            } else {
+                st.decayViolation("crit-pattern");
+            }
         }
     }
 
@@ -371,9 +389,6 @@ public class AntiCheatListener implements Listener, PluginMessageListener {
         }
 
         PlayerState st = state(player);
-        long now = System.currentTimeMillis();
-        st.lastMovePacketMs = now;
-
         double dx = to.getX() - from.getX();
         double dz = to.getZ() - from.getZ();
         double horizDist = Math.hypot(dx, dz);
@@ -393,6 +408,21 @@ public class AntiCheatListener implements Listener, PluginMessageListener {
                 if (vl >= minVl) {
                     sendOperatorAlert(player, "Suspicious Movement While Inventory Open (InvMove)");
                 }
+            }
+        }
+
+        // NoSlowdown check while using/blocking item
+        if (plugin.getConfig().getBoolean("anticheat.checks.no-slowdown.enabled", true)
+                && player.isHandRaised() && player.isSprinting() && !player.isGliding()) {
+            double maxUseDist = plugin.getConfig().getDouble("anticheat.checks.no-slowdown.max-use-sprint-dist", 0.36D) + pingMoveComp;
+            int minVl = plugin.getConfig().getInt("anticheat.checks.no-slowdown.min-violations", 5);
+            if (horizDist > maxUseDist) {
+                int vl = st.addViolation("no-slowdown");
+                if (vl >= minVl) {
+                    sendOperatorAlert(player, String.format(Locale.ROOT, "Suspicious Speed While Using Item (%.2f)", horizDist));
+                }
+            } else {
+                st.decayViolation("no-slowdown");
             }
         }
 
@@ -429,7 +459,7 @@ public class AntiCheatListener implements Listener, PluginMessageListener {
         }
         if (event.getEntityType().name().contains("EXPERIENCE")) {
             PlayerState st = state(player);
-            long now = System.currentTimeMillis();
+                        long now = System.currentTimeMillis();
             long minXp = plugin.getConfig().getLong("anticheat.checks.fast-xp.min-xp-interval-ms", 75L);
             int minVl = plugin.getConfig().getInt("anticheat.checks.fast-xp.min-violations", 6);
             if (st.lastXpMs > 0L && (now - st.lastXpMs) < minXp) {
@@ -464,8 +494,6 @@ public class AntiCheatListener implements Listener, PluginMessageListener {
                     String out = line
                             .replace("%player%", suspect.getName())
                             .replace("%reason%", reason)
-                                                    .replace("%player%", suspect.getName())
-                            .replace("%reason%", reason)
                             .replace("%time%", formattedTime)
                             .replace("%ping%", pingStr);
                     online.sendMessage(out);
@@ -474,5 +502,3 @@ public class AntiCheatListener implements Listener, PluginMessageListener {
         }
     }
 }
-
-                            
